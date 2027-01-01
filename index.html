@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWAG — Shop Smart. Save More.</title>
+<style>
+:root{--purple:#6d20dc;--deep:#100927;--ink:#171329;--muted:#6d6a7b;--line:#e8e3f3;--lime:#baff55}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Telugu",sans-serif;color:var(--ink);background:#faf9fd}
+header{background:#100927;color:white;display:flex;align-items:center;gap:22px;padding:13px 4%;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #160b2b30}
+.logo{font-size:1.65rem;font-weight:950;letter-spacing:2px;color:#fff;white-space:nowrap}.logo span{color:var(--lime)}
+nav{display:flex;gap:15px;flex:1}nav a{color:white;text-decoration:none;font-size:.9rem}
+.search{display:flex;gap:7px;align-items:center;background:#21183d;border:1px solid #8051d4;border-radius:30px;padding:7px 12px;min-width:190px}
+.search input{background:transparent;border:0;outline:0;color:white;width:100%;font:inherit}.search input::placeholder{color:#c9c0d9}
+.action{border:1px solid #9a70dc;color:white;background:transparent;border-radius:22px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.hero{background:radial-gradient(circle at 70% 35%,#7131be 0,#28114e 38%,#100927 75%);color:white;padding:58px 7%;display:grid;grid-template-columns:1.15fr .85fr;gap:25px;align-items:center;overflow:hidden}
+.eyebrow{color:var(--lime);font-weight:800;letter-spacing:1.5px}.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.02;margin:12px 0}.hero h1 em{color:#d18aff;font-style:normal}.hero p{color:#e2d9f1;font-size:1.08rem}.hero-art{font-size:clamp(6rem,17vw,13rem);text-align:center;filter:drop-shadow(0 12px 25px #0008)}
+.btn{border:0;background:var(--lime);color:#161226;padding:12px 19px;border-radius:24px;font-weight:850;cursor:pointer;text-decoration:none;display:inline-block}
+.partners{background:#170e30;color:white;display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:17px 5%;font-weight:750}.partners span{padding:5px 13px;border-right:1px solid #5a4b73}
+.wrap{max-width:1200px;margin:auto;padding:35px 4%}h2{margin:0 0 7px;font-size:1.65rem}.muted{color:var(--muted);margin:0 0 20px}
+.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:13px 7px;text-align:center;cursor:pointer;font:inherit;font-size:.82rem;font-weight:700}.cat b{display:block;font-size:1.8rem;margin-bottom:5px}.cat.active{border-color:var(--purple);background:#f2eaff;color:#5a16bb}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 16px}.toolbar select{padding:9px;border:1px solid var(--line);border-radius:9px;background:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;position:relative;box-shadow:0 5px 18px #26164b0b}.visual{height:140px;border-radius:12px;background:linear-gradient(135deg,#f0eaff,#faf7ff);display:grid;place-items:center;font-size:4rem}.product h3{font-size:1rem;margin:11px 0 4px}.product p{color:var(--muted);font-size:.83rem;margin:0}.tag{display:inline-block;background:#e9fbdc;color:#286300;padding:4px 8px;border-radius:20px;font-size:.74rem;font-weight:800;margin-top:8px}.price{font-weight:850;margin:8px 0}.store{font-size:.8rem;color:#5b35a5;font-weight:750}.buttons{display:flex;gap:7px}.buttons button{flex:1;border:0;border-radius:9px;padding:9px 6px;font-weight:750;cursor:pointer}.add{background:#6d20dc;color:white}.view{background:#eee8fa;color:#4f2795}
+.notice{background:#fff8df;border:1px solid #ead58a;color:#66500b;border-radius:12px;padding:13px;font-size:.86rem;margin-top:20px}
+footer{background:#100927;color:white;padding:25px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footerbrand{font-size:1.4rem;font-weight:900;color:var(--lime)}
+.overlay{position:fixed;inset:0;background:#0008;z-index:10;display:none}.drawer{position:absolute;right:0;top:0;height:100%;width:min(390px,92vw);background:white;color:var(--ink);padding:22px;overflow:auto}.drawer h2{display:flex;justify-content:space-between}.close{border:0;background:#eee;border-radius:8px;padding:6px 10px;cursor:pointer}.cartrow{border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px}.empty{color:var(--muted);padding:20px 0}
+@media(max-width:850px){header{flex-wrap:wrap;gap:10px}nav{order:3;width:100%;overflow:auto}.search{flex:1}.cats{grid-template-columns:repeat(4,1fr)}.products{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:430px){.products{grid-template-columns:1fr 1fr}.visual{height:105px;font-size:3rem}.product{padding:9px}.buttons{flex-direction:column}.cats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header><div class="logo">♛ SWAG<span>.</span></div><nav><a href="#home">Home</a><a href="#categories">Categories</a><a href="#deals">Top Deals</a><a href="#about">About</a></nav>
+<label class="search">⌕ <input id="search" placeholder="Search products..." aria-label="Search products"></label>
+<button class="action" id="wishBtn">♡ <span id="wishCount">0</span></button><button class="action" id="cartBtn">🛒 <span id="cartCount">0</span></button></header>
+<section class="hero" id="home"><div><div class="eyebrow">SMART SHOPPING STARTS HERE</div><h1>Shop Smart.<br><em>Save More.</em></h1><p>Discover deals across mobiles, fashion, footwear, gadgets and more — all in one place.</p><a class="btn" href="#deals">Explore deals →</a></div><div class="hero-art">🛍️</div></section>
+<div class="partners"><span>🛒 Flipkart</span><span>amazon</span><span>Ⓜ Myntra</span><span>✓ Compare before buying</span></div>
+<main class="wrap" id="categories"><h2>Shop by Category</h2><p class="muted">నీకు కావాల్సిన విభాగాన్ని ఎంచుకో.</p><div class="cats" id="cats"></div>
+<div class="toolbar" id="deals"><div><h2>Featured Finds</h2><p class="muted" style="margin:0">Demo products — live offers కాదు.</p></div><select id="storeFilter" aria-label="Filter by store"><option value="All">All stores</option><option>Flipkart</option><option>Amazon</option><option>Myntra</option></select></div>
+<div class="products" id="products"></div>
+<div class="notice"><b>Important:</b> ఈ website ప్రస్తుతం functional demo. చూపించే sample products, prices లేదా discount claims నిజమైన live offers కావు. కొనుగోలు ముందు retailer website/app లో ధర, stock, delivery మరియు terms తనిఖీ చేయండి. SWAG అనేది independent demo; retailer అధికారిక website కాదు.</div>
+<section id="about" style="padding:30px 0 5px"><h2>About SWAG</h2><p class="muted">Your Style. Your Brand. A place to discover shopping offers. Affiliate links ఉంటే సంబంధాన్ని స్పష్టంగా తెలియజేస్తాం.</p></section>
+</main>
+<footer><div><div class="footerbrand">♛ SWAG</div><div>Shop Smart. Save More.</div></div><div>Independent deals discovery demo · © 2027 SWAG</div></footer>
+<div class="overlay" id="overlay"><aside class="drawer"><h2 id="drawerTitle">Your Cart <button class="close" id="closeDrawer">Close</button></h2><div id="drawerContent"></div></aside></div>
+<script>
+const categories=[["All","✨"],["Mobiles & Electronics","📱"],["Men's Fashion","👕"],["Women's Fashion","👗"],["Shoes & Footwear","👟"],["Watches & Accessories","⌚"],["Home & Kitchen","🏠"],["Gadgets & Accessories","🎧"],["Beauty & Lifestyle","🧴"]];
+const items=[
+{id:1,name:"Smartphone (sample)",cat:"Mobiles & Electronics",store:"Flipkart",emoji:"📱",desc:"Sample listing · check current model and price"},
+{id:2,name:"Wireless earbuds (sample)",cat:"Gadgets & Accessories",store:"Amazon",emoji:"🎧",desc:"Sample listing · check specifications"},
+{id:3,name:"Smart watch (sample)",cat:"Watches & Accessories",store:"Flipkart",emoji:"⌚",desc:"Sample listing · check compatibility"},
+{id:4,name:"Casual shoes (sample)",cat:"Shoes & Footwear",store:"Myntra",emoji:"👟",desc:"Sample listing · check size and seller"},
+{id:5,name:"Kurti (sample)",cat:"Women's Fashion",store:"Myntra",emoji:"👗",desc:"Sample listing · check fabric and size"},
+{id:6,name:"Men's T-shirt (sample)",cat:"Men's Fashion",store:"Amazon",emoji:"👕",desc:"Sample listing · check size chart"},
+{id:7,name:"Kitchen organiser (sample)",cat:"Home & Kitchen",store:"Flipkart",emoji:"🏠",desc:"Sample listing · check dimensions"},
+{id:8,name:"Skincare organiser (sample)",cat:"Beauty & Lifestyle",store:"Amazon",emoji:"🧴",desc:"Sample listing · check product details"}
+];
+let active="All",cart=[],wishes=[];
+const catsEl=document.getElementById("cats"),productsEl=document.getElementById("products");
+function renderCats(){catsEl.innerHTML=categories.map(([n,e])=>`<button class="cat ${active===n?'active':''}" data-cat="${n}"><b>${e}</b>${n}</button>`).join("");catsEl.querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderCats();renderProducts()})}
+function renderProducts(){let q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("storeFilter").value;let list=items.filter(x=>(active==="All"||x.cat===active)&&(s==="All"||x.store===s)&&(x.name+" "+x.cat+" "+x.store).toLowerCase().includes(q));productsEl.innerHTML=list.length?list.map(x=>`<article class="product"><div class="visual">${x.emoji}</div><span class="tag">SAMPLE ITEM</span><h3>${x.name}</h3><p>${x.desc}</p><div class="price">Price: Check retailer</div><div class="store">${x.store}</div><div class="buttons"><button class="add" data-add="${x.id}">Add to demo cart</button><button class="view" data-view="${x.store}">Visit store</button></div><button class="view" style="width:100%;margin-top:7px" data-wish="${x.id}">♡ Wishlist</button></article>`).join(""):'<p>No matching products. Try another search or category.</p>';
+productsEl.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{cart.push(Number(b.dataset.add));updateCounts();openDrawer("Your Cart")});
+productsEl.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>window.open(({Flipkart:"https://www.flipkart.com/",Amazon:"https://www.amazon.in/",Myntra:"https://www.myntra.com/"})[b.dataset.view],"_blank","noopener"));
+productsEl.querySelectorAll("[data-wish]").forEach(b=>b.onclick=()=>{let id=Number(b.dataset.wish);wishes=wishes.includes(id)?wishes.filter(v=>v!==id):[...wishes,id];updateCounts();b.textContent=wishes.includes(id)?"♥ Saved":"♡ Wishlist"})}
+function updateCounts(){document.getElementById("cartCount").textContent=cart.length;document.getElementById("wishCount").textContent=wishes.length}
+function openDrawer(type){document.getElementById("drawerTitle").childNodes[0].textContent=type+" ";let ids=type==="Your Cart"?cart:wishes;document.getElementById("drawerContent").innerHTML=ids.length?ids.map((id,i)=>{let x=items.find(v=>v.id===id);return `<div class="cartrow"><span>${x.emoji} ${x.name}<br><small>${x.store} · demo only</small></span><button class="close" data-remove="${i}">Remove</button></div>`}).join(""):'<p class="empty">Nothing here yet.</p>';document.getElementById("overlay").style.display="block";document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{ids.splice(Number(b.dataset.remove),1);updateCounts();openDrawer(type)})}
+document.getElementById("cartBtn").onclick=()=>openDrawer("Your Cart");document.getElementById("wishBtn").onclick=()=>openDrawer("Wishlist");document.getElementById("closeDrawer").onclick=()=>document.getElementById("overlay").style.display="none";document.getElementById("overlay").onclick=e=>{if(e.target.id==="overlay")e.currentTarget.style.display="none"};
+document.getElementById("search").addEventListener("input",renderProducts);document.getElementById("storeFilter").addEventListener("change",renderProducts);renderCats();renderProducts();
+</script></body></html>
